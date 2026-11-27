@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 /* eslint-disable @next/next/no-img-element -- CMS images use runtime external URLs. */
 
 import { BlogContent } from "@/components/blog/blog-content";
+import { RelatedServices } from "@/components/blog/related-services";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Breadcrumbs } from "@/components/service/breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
@@ -12,6 +13,7 @@ import { Container } from "@/components/ui/container";
 import { getPublishedBlogPost } from "@/lib/blogs";
 import { site } from "@/lib/content/site";
 import { articleOpenGraph } from "@/lib/seo/og";
+import { articleSeoTitle } from "@/lib/seo/title";
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   if (!post) return {};
 
   return {
-    title: { absolute: `${post.title} | ${site.name}` },
+    title: { absolute: articleSeoTitle(post.title) },
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -113,6 +115,7 @@ export default async function BlogPostPage({ params }: RouteProps) {
           ) : null}
         </article>
       </Container>
+      <RelatedServices />
       <CtaBanner />
     </>
   );
